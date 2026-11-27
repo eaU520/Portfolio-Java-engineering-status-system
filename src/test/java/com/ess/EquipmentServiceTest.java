@@ -16,7 +16,7 @@ class EquipmentServiceTest{
         Equipment pump = new Equipment (1, "Electric Pump",  EquipmentType.PUMP, "Main Building");
         //TODO: Make locations a class or enum 
 
-        asserEquals(0, eService.getAllEquipment().size());
+        assertEquals(0, eService.getAllEquipment().size());
 
         eService.addEquipment(pump);
 
@@ -28,18 +28,18 @@ class EquipmentServiceTest{
         Equipment pump = new Equipment (1, "Electric Pump",  EquipmentType.PUMP, "Main Building");
         //TODO: Make locations a class or enum 
 
-        asserEquals(0, eService.getAllEquipment().size());
+        assertEquals(0, eService.getAllEquipment().size());
 
         eService.addEquipment(pump);
 
         assertEquals(1, eService.getAllEquipment().size());
         assertEquals("Electric Pump", eService.findEquipment(1).getName());
 
-        asserEquals(1, eService.getAllEquipment().size());
+        assertEquals(1, eService.getAllEquipment().size());
 
         Equipment plc = new Equipment (1, "Main PLC",  EquipmentType.PLC, "Main Building");
         
         assertThrows(IllegalArgumentException.class, () -> eService.addEquipment(plc));
-        asserEquals(1, eService.getAllEquipment().size());
+        assertEquals(1, eService.getAllEquipment().size());
     }
 }
