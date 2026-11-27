@@ -87,7 +87,10 @@ public class Equipment{
 
     public String toString(){
         StringBuilder sb = new StringBuilder();
-        sb.append("");
+        sb.append("NAME: "+this.getName());
+        sb.append("\nTYPE: "+this.getEquipmentType());
+        sb.append("\nSTATUS: "+this.getEquipmentStatus());
+        sb.append("\nLOCATION: "+this.getLocation());
         return sb.toString();
     }
 

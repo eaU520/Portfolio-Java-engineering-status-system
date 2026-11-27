@@ -46,4 +46,10 @@ public class EquipmentService {
         }
         return false;
     }
+
+    public void displayAllEquipment(){
+        for (Equipment eq: equipmentList){
+            System.out.println(eq.toString());
+        }
+    }
 }
