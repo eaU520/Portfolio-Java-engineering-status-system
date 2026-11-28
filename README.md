@@ -41,20 +41,11 @@ java  unitest --all
 - [ ] Read data from a CSV file.
 - [ ] Calculate minimum, maximum, and average values.
 kill - [ ] Read timestamped data from CSV.
-- [ ] Calcuate the power for each voltage and current.
-- [ ] Calculate the average power.
-- [ ] Determine and display the highest and lowest input readings.
-- [ ] Allow for custom file input
-- [ ] Display a graph of the readings and power in three separate graphs.
-- [ ] Generate and display a report
-- [-] Provide the option to save a report or open an existing report.
-    Save is happening now
+- [ ] Calculate the power for each voltage and current.
 - [ ] Add test suite.
 - [ ] Add error handling
 - [ ] Improve Documentation.
 
-## Requirements
-- Python 3
 
 ## Sample Data
 1. .csv: Random numbers were used for CSV reading practice
