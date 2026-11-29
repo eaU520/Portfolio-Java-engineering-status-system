@@ -34,7 +34,8 @@ java /src/main/com/ess/main.java #TODO: Change to executable
 Running tests: In a terminal/command line in the top-level directory
 #TODO: Add other flags and different levels of testing
 ```bash
-java  unitest --all
+java unitest --all
+mvn test
 ```
 
 ## Progress
