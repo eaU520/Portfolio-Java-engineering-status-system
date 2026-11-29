@@ -1,18 +1,19 @@
 package com.ess;
 
+import java.lang.reflect.InvocationTargetException;
 import java.util.ArrayList;
 import java.util.List;
 public class EquipmentService {
     private final List<Equipment> equipmentList = new ArrayList<>();
 
-    public void addEquipment(Equipment equipment){
+    public void addEquipment(Equipment equipment) throws IllegalArgumentException, InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
         if(equipment == null){
             throw new IllegalArgumentException("Input is invalid");
         }
         if (findEquipment(equipment.getId()) == null){
             equipmentList.add(equipment);
         }else{
-            System.out.println("The equipment ID already exists");
+            throw (IllegalArgumentException.class).getDeclaredConstructor().newInstance();
         }   
     }
 

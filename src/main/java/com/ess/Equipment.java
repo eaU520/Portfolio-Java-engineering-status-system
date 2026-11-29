@@ -5,18 +5,19 @@ public class Equipment{
     private int id; //May change to UUID if large enough system
     private String name;
     private EquipmentType type;
-    private String location; //May be a different class or enum
+    private String location; //Maybe a different class or enum
     private EquipmentStatus status;
     private boolean needsMaintenance;
     private int totalRunningHours;
     private int totalHours;
 
-    public Equipment(int id, String name, EquipmentType type, String location, EquipmentStatus status, boolean needsMaintenance){
+    public Equipment(int id, String name, EquipmentType type, String location){
         this.id = id;
         this.name = name;
         this.type = type;
         this.location = location;
         this.status = EquipmentStatus.OFFLINE;
+        this.needsMaintenance = false;
         this.totalRunningHours = 0;
         this.totalHours = 0;
     }
@@ -33,7 +34,7 @@ public class Equipment{
         this.name = name;
     }
 
-    public String getName (String name){
+    public String getName (){
         return this.name;
     }
 
