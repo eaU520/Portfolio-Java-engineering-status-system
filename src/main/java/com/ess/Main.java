@@ -7,5 +7,9 @@ class Main{
         Equipment plc1 = new Equipment (2, "Main PLC",  EquipmentType.PLC, "Main Building");
         Equipment plc2 = new Equipment (1, "Admin PLC",  EquipmentType.PLC, "Admin Building");
         Equipment motor1 = new Equipment (3, "Oil Motor",  EquipmentType.MOTOR, "Main Building");
+
+        EquipmentRepository repo = new InMemoryEquipmentRepository();
+
+        EquipmentService service = new EquipmentService(repo);
     }
 }

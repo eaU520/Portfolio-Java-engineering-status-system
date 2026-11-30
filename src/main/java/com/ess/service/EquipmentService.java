@@ -1,51 +1,45 @@
 package com.ess.service;
 
-import java.lang.reflect.InvocationTargetException;
-import java.util.ArrayList;
-import java.util.List;
-public class EquipmentService {
-    private final List<Equipment> equipmentList = new ArrayList<>();
+import com.ess.Equipment;
+import com.ess.EquipmentStatus;
+import com.ess.repository.EquipmentRepository;
 
-    public void addEquipment(Equipment equipment) throws IllegalArgumentException, InstantiationException, IllegalAccessException, NoSuchMethodException, InvocationTargetException {
-        if(equipment == null){
-            throw new IllegalArgumentException("Input is invalid");
-        }
-        if (findEquipment(equipment.getId()) == null){
-            equipmentList.add(equipment);
-        }else{
-            throw (IllegalArgumentException.class).getDeclaredConstructor().newInstance();
-        }   
+import java.util.Optional;
+import java.util.List;
+
+public class EquipmentService {
+    private final EquipmentRepository equipmentRepo;
+    
+    public EquipmentService(EquipmentRepository repository) {
+        this.equipmentRepo = repository;
     }
 
-    public Equipment findEquipment(int id){
-        return equipmentList.stream()
-        .filter(equipment -> id == equipment.getId())
-        .findAny()
-        .orElse(null);
+    public void addEquipment(Equipment equipment) {
+        equipmentRepo.save(equipment);
+    }
+
+    public Optional<Equipment> findEquipment(int id){
+        return equipmentRepo.findById(id);
     }
 
     public boolean deleteEquipment(int id){
-        if (findEquipment(id) != null){
-            equipmentList.removeIf(element -> element.getId() == id);
-            return true;
-        }
-        return false;
+        return equipmentRepo.deleteById(id);
     }
 
     public List<Equipment> getAllEquipment(){
-        return List.copyOf(equipmentList);
+        return equipmentRepo.findAll();
     }
 
     public boolean updateStatus(int id, EquipmentStatus newStatus){
         if (newStatus == null){
             throw new IllegalArgumentException("Input is invalid");
         }
-        Equipment foundEqt = findEquipment(id);
-        if ( foundEqt != null){
-            foundEqt.setEquipmentStatus(newStatus);
-            return true;
+        Optional<Equipment> foundEqt = equipmentRepo.findById(id);
+        if (foundEqt.isEmpty()){
+            return false;
         }
-        return false;
+        foundEqt.get().setStatus(newStatus);
+        return true;
     }
 
     public void displayAllEquipment(){

@@ -1,41 +1,22 @@
 package com.ess;
 
-public class Equipment{
+public class Equipment extends Asset {
 
-    private int id; //May change to UUID if large enough system
-    private String name;
     private EquipmentType type;
-    private String location; //Maybe a different class or enum
     private EquipmentStatus status;
     private boolean needsMaintenance;
     private int totalRunningHours;
     private int totalHours;
 
     public Equipment(int id, String name, EquipmentType type, String location){
-        this.id = id;
-        this.name = name;
+        
+        super(id, name, location);
+        
         this.type = type;
-        this.location = location;
         this.status = EquipmentStatus.OFFLINE;
         this.needsMaintenance = false;
         this.totalRunningHours = 0;
         this.totalHours = 0;
-    }
-
-    public void setId (int id){
-        this.id = id;
-    }
-
-    public int getId (){
-        return this.id;
-    }
-
-    public void setName (String name){
-        this.name = name;
-    }
-
-    public String getName (){
-        return this.name;
     }
 
     public void setEquipmentType (EquipmentType type){
@@ -45,14 +26,6 @@ public class Equipment{
     public EquipmentType getEquipmentType (){
         return this.type;
     }
-
-    public void setLocation (String location){
-        this.location = location;
-    }
-
-    public String getLocation (){
-        return this.location;
-    }
     
     public void setEquipmentStatus (EquipmentStatus status){
         this.status = status;
@@ -60,6 +33,11 @@ public class Equipment{
 
     public EquipmentStatus getEquipmentStatus (){
         return this.status;
+    }
+
+    @Override
+    public String getAssetCategory() {
+        return "EQUIPMENT";
     }
 
     public void setNeedsMaintenance (boolean needsMaintenance){
