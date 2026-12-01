@@ -12,6 +12,7 @@ This is my first Java project for my portfolio to acquire a contract or full-tim
 ## Requirements
 - Java 25
 - JUnit
+- Maven
 
 ## How to Run
 In a terminal/command line in the folder of the main.java, top-level directory
@@ -31,6 +32,11 @@ java /src/main/com/ess/main.java
 make ess
 java /src/main/com/ess/main.java #TODO: Change to executable
 ```
+
+```bash
+mvn validate
+mvn clean test
+````
 Running tests: In a terminal/command line in the top-level directory
 #TODO: Add other flags and different levels of testing
 ```bash
