@@ -15,11 +15,11 @@ public class EquipmentService {
     }
 
     public void addEquipment(Equipment equipment) {
-        equipmentRepo.save(equipment);
+        equipmentRepo.saveEquipment(equipment);
     }
 
     public Optional<Equipment> findEquipment(int id){
-        return equipmentRepo.findById(id);
+        return equipmentRepo.findEquipmentById(id);
     }
 
     public boolean deleteEquipment(int id){
@@ -27,23 +27,23 @@ public class EquipmentService {
     }
 
     public List<Equipment> getAllEquipment(){
-        return equipmentRepo.findAll();
+        return equipmentRepo.getAllEquipment();
     }
 
     public boolean updateStatus(int id, EquipmentStatus newStatus){
         if (newStatus == null){
             throw new IllegalArgumentException("Input is invalid");
         }
-        Optional<Equipment> foundEqt = equipmentRepo.findById(id);
+        Optional<Equipment> foundEqt = equipmentRepo.findEquipmentById(id);
         if (foundEqt.isEmpty()){
             return false;
         }
-        foundEqt.get().setStatus(newStatus);
+        foundEqt.get().setEquipmentStatus(newStatus);
         return true;
     }
 
     public void displayAllEquipment(){
-        for (Equipment eq: equipmentList){
+        for (Equipment eq: equipmentRepo.getAllEquipment()){
             System.out.println(eq.toString());
         }
     }

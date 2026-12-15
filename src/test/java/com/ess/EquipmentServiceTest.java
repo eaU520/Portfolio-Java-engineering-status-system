@@ -1,4 +1,6 @@
 package com.ess;
+import com.ess.repository.EquipmentRepository;
+import com.ess.service.EquipmentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -7,10 +9,10 @@ import java.lang.reflect.InvocationTargetException;
 import static org.junit.jupiter.api.Assertions.*;
 class EquipmentServiceTest {
     private EquipmentService eService;
-
+    private EquipmentRepository eRepo;
     @BeforeEach
     void reset() {
-        eService = new EquipmentService();
+        eService = new EquipmentService(eRepo);
     }
 
     @Test
@@ -23,7 +25,7 @@ class EquipmentServiceTest {
         eService.addEquipment(pump);
 
         assertEquals(1, eService.getAllEquipment().size());
-        assertEquals("Electric Pump", eService.findEquipment(1).getName());
+        assertEquals("Electric Pump", eService.findEquipment(1).get().getName());
     }
     @Test
     void addNullEquipment() throws InvocationTargetException, InstantiationException, IllegalAccessException, NoSuchMethodException {
@@ -41,7 +43,7 @@ class EquipmentServiceTest {
         eService.addEquipment(pump);
 
         assertEquals(1, eService.getAllEquipment().size());
-        assertEquals("Electric Pump", eService.findEquipment(1).getName());
+        assertEquals("Electric Pump", eService.findEquipment(1).get().getName());
 
         assertEquals(1, eService.getAllEquipment().size());
 

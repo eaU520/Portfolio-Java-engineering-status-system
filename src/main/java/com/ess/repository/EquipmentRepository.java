@@ -1,6 +1,7 @@
 package com.ess.repository;
 import java.util.List;
-imort Java.util.Optional;
+import java.util.Optional;
+import com.ess.Equipment;
 
 public interface EquipmentRepository {
 

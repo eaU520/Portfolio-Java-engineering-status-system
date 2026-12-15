@@ -74,10 +74,10 @@ public class Equipment extends Asset {
     }
 
     public int hashCode(){
-        return (int) this.id + 
-        this.name.hashCode() + 
+        return (int) this.getId() +
+        this.getName().hashCode() +
         this.type.hashCode() + 
-        this.location.hashCode() + 
+        this.getLocation().hashCode() +
         this.status.hashCode() + 
         this.totalRunningHours +
         this.totalHours;
@@ -85,9 +85,9 @@ public class Equipment extends Asset {
 
     private boolean equals(Equipment eq1){
         if (eq1.hashCode() == this.hashCode()){
-            if(eq1.name == this.name && 
-            eq1.id == this.id &&
-            eq1.location == this.location &&
+            if(eq1.getName().equals(this.getName()) &&
+            eq1.getId() == this.getId() &&
+            eq1.getLocation().equals(this.getLocation()) &&
             eq1.totalRunningHours == this.totalRunningHours &&
             eq1.totalHours == this.totalHours){
 

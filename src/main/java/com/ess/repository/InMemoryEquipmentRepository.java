@@ -1,6 +1,8 @@
 package com.ess.repository;
 
 import com.ess.Equipment;
+import com.ess.exception.DuplicateEquipmentException;
+import com.ess.exception.EquipmentNotFoundException;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,25 +19,25 @@ public class InMemoryEquipmentRepository implements EquipmentRepository {
             throw new EquipmentNotFoundException("The equipment can't be null");
         }
         if (equipmentMap.containsKey(eq.getId())){
-            throw new 
-            DuplicateEquipmentException("The euipment ID already exists");
+            throw new
+                    DuplicateEquipmentException("The equipment ID already exists");
         }
 
         equipmentMap.put(eq.getId(), eq);
     }
 
     @Override
-    Optional<Equipment> findEquipmentById(int id){
+    public Optional<Equipment> findEquipmentById(int id){
         return Optional.ofNullable(equipmentMap.get(id));
     }
 
     @Override
-    List<Equipment> getAllEquipment(){
+    public List<Equipment> getAllEquipment(){
         return List.copyOf(equipmentMap.values());
     }
 
     @Override
-    boolean deleteById(int id){
+    public boolean deleteById(int id){
         return equipmentMap.remove(id) != null;
     }
  

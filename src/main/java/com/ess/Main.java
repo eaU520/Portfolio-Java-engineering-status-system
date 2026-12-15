@@ -1,5 +1,9 @@
 package com.ess;
 
+import com.ess.repository.EquipmentRepository;
+import com.ess.repository.InMemoryEquipmentRepository;
+import com.ess.service.EquipmentService;
+
 class Main{
 
     public static void main(String[] args){
