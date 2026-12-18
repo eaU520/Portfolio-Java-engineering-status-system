@@ -1,5 +1,7 @@
 package com.ess;
+import com.ess.exception.DuplicateEquipmentException;
 import com.ess.repository.EquipmentRepository;
+import com.ess.repository.InMemoryEquipmentRepository;
 import com.ess.service.EquipmentService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +14,7 @@ class EquipmentServiceTest {
     private EquipmentRepository eRepo;
     @BeforeEach
     void reset() {
+        eRepo = new InMemoryEquipmentRepository();
         eService = new EquipmentService(eRepo);
     }
 
@@ -49,7 +52,7 @@ class EquipmentServiceTest {
 
         Equipment plc = new Equipment(1, "Main PLC", EquipmentType.PLC, "Main Building");
 
-        assertThrows(IllegalArgumentException.class, () -> eService.addEquipment(plc));
+        assertThrows(DuplicateEquipmentException.class, () -> eService.addEquipment(plc));
         assertEquals(1, eService.getAllEquipment().size());
     }
 
